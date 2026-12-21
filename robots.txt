@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://izhar77.github.io/script2motion-site/sitemap.xml

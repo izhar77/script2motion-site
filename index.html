@@ -2,59 +2,448 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Script2Motion – Script to Video</title>
-<meta name="description" content="Script2Motion turns a script, a storyboard sheet or a table of numbers into an animated video on your phone: 25 documentary looks, 37 data video styles and animated maps. Free, no credits or tokens, no watermark.">
-<link rel="icon" href="icon.png">
-<style>
-  :root { color-scheme: light dark; --bg: #f5f6fb; --card: #fff; --text: #13152b; --muted: #575c7d; --accent: #6a45ff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0a0d1f; --card: #151b3d; --text: #f3f4ff; --muted: #a3a9d4; --accent: #8b6cff; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  .hero { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-  .hero img { width: 96px; height: 96px; border-radius: 24px; }
-  h1 { font-size: 34px; margin: 0; }
-  .tag { color: var(--muted); margin: 4px 0 0; }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-  .pill { background: var(--card); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; }
-  section { background: var(--card); border-radius: 16px; padding: 4px 20px 12px; margin-top: 16px; }
-  a { color: var(--accent); }
-  footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
-  .play { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Script2Motion – Free documentary, data video and map video maker for Android</title>
+<meta name="description" content="Turn an idea, a script, your photos, a storyboard sheet or a table of numbers into an animated video on your phone. 40 video looks, 37 data video styles and animated maps, with voice, music and captions. Free, no credits, no watermark.">
+<meta name="keywords" content="script to video, documentary maker, data video, bar chart race, animated map maker, explainer video app, YouTube Shorts maker, storyboard to video, Android video maker">
+<link rel="canonical" href="https://izhar77.github.io/script2motion-site/">
+<meta name="theme-color" content="#1a1150">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="google-play-app" content="app-id=com.script2motion.app">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Script2Motion">
+<meta property="og:title" content="Script2Motion – Script to Video, on your phone">
+<meta property="og:description" content="Documentaries, data videos and animated maps made on your phone. 100% free, no credits, no watermark.">
+<meta property="og:url" content="https://izhar77.github.io/script2motion-site/">
+<meta property="og:image" content="https://izhar77.github.io/script2motion-site/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Script2Motion: documentaries, data videos and animated maps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Script2Motion – Script to Video, on your phone">
+<meta name="twitter:description" content="Documentaries, data videos and animated maps made on your phone. 100% free, no credits, no watermark.">
+<meta name="twitter:image" content="https://izhar77.github.io/script2motion-site/assets/og-image.jpg">
+
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="assets/clips/sheet-video.webp">
+<link rel="stylesheet" href="assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Script2Motion: Script to Video",
+  "operatingSystem": "Android",
+  "applicationCategory": "MultimediaApplication",
+  "description": "Turn an idea, a script, your photos, a storyboard sheet or a table of numbers into an animated video on your phone: 40 video looks, 37 data video styles and animated maps, with voice, music and captions.",
+  "url": "https://izhar77.github.io/script2motion-site/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.script2motion.app",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.script2motion.app",
+  "image": "https://izhar77.github.io/script2motion-site/icon.png",
+  "screenshot": "https://izhar77.github.io/script2motion-site/assets/shots/01-idea-to-video.webp",
+  "softwareVersion": "1.4.0",
+  "inLanguage": ["en", "ur", "ar", "hi", "es", "fr", "pt", "id"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Ali Brothers", "email": "script2motionsupport@gmail.com" }
+}
+</script>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img src="icon.png" alt="Script2Motion icon">
-    <div>
-      <h1>Script2Motion</h1>
-      <p class="tag">Turn a script, a storyboard sheet or your numbers into an animated video, right on your phone.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"/><path fill="#ffce00" d="m17 8.5-3.5 3.5 3.5 3.5 4-2.3c.9-.5.9-1.9 0-2.4L17 8.5Z"/><path fill="#ff3a44" d="M17 15.5 13.5 12 3.6 22.2c.4.2.9.2 1.4-.1L17 15.5Z"/><path fill="#00f076" d="M17 8.5 5 1.9c-.5-.3-1-.3-1.4-.1L13.5 12 17 8.5Z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></symbol>
+  <symbol id="i-ratio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="8" rx="1.5"/><rect x="16" y="3" width="6" height="11" rx="1.5"/><rect x="7" y="16" width="5" height="5" rx="1"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+  <symbol id="i-copyright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9.4a4 4 0 1 0 0 5.2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Script2Motion home"><img src="assets/icon-128.webp" alt="" width="34" height="34">Script2Motion</a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#create">Features</a>
+      <a href="#looks">Styles</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.script2motion.app" rel="noopener">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>New in 1.4: start from an idea, photos to video, smarter storyboard sheets</span>
+        <h1 id="hero-title">Turn any idea into a <span class="hl">video</span></h1>
+        <p class="lead">Documentaries, data videos and animated maps, made on your phone. Start from an idea, paste a script, add your photos, import a storyboard sheet or type your numbers, and get a finished video with voice, music and captions.</p>
+        <div class="cta-row">
+          <a class="btn play-badge" href="https://play.google.com/store/apps/details?id=com.script2motion.app" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+          <a class="btn btn-ghost" href="#how">Watch how it works</a>
+        </div>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>100% free</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No credits or tokens</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No watermark</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No account</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI optional</li>
+        </ul>
+      </div>
+      <div class="stage" aria-label="Videos made with Script2Motion">
+        <figure class="s2"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/data-arena-still.jpg"><img src="assets/clips/data-arena.webp" alt="Data video: a head-to-head battle between two teams" width="640" height="360"></picture></figure>
+        <figure class="s1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/sheet-video-still.jpg"><img src="assets/clips/sheet-video.webp" alt="Documentary scene made from a storyboard sheet" width="560" height="315" fetchpriority="high"></picture></figure>
+        <figure class="s3"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/map-journey-still.jpg"><img src="assets/clips/map-journey.webp" alt="Animated map: a plane flies a route between cities" width="640" height="360"></picture></figure>
+        <span class="sticker a">No watermark</span>
+        <span class="sticker b">8 languages</span>
+      </div>
     </div>
-  </div>
-  <div class="pills">
-    <span class="pill">100% free</span><span class="pill">No credits or tokens</span><span class="pill">No watermark</span>
-    <span class="pill">AI optional</span>
-  </div>
-  <section>
-    <h2>What it does</h2>
-    <p>Paste a script and get a finished documentary in the editorial “explained” style: big bold titles, paper cut-outs, real archive photos, maps, timelines, big numbers and quote cards, with music, a natural voice and captions.</p>
-    <p>The app finds real photos of the people, places and years in your script in free public collections (Wikimedia Commons, NASA, Wellcome Collection, Openverse and the Cleveland Museum of Art), with the author and licence credited. Every scene gets its own motion design – 3D globe, map zoom, timeline, newspaper reveal, spotlight, film strip, data charts and more – and you can change, randomize or lock it.</p>
-    <p>Pick one of 25 looks: 15 documentary looks such as Paper Collage, Newsprint, Blueprint, Chalkboard, Neon Night and Noir Documentary, and 10 motion looks such as Kinetic Typography, Comic Book and 3D Isometric. Each has its own fonts, colours, text animations, motion and transitions.</p>
-    <p><strong>Storyboard sheet to documentary.</strong> Make one picture sheet with all your scenes in ChatGPT or any image AI and import it: the app finds the panels, cuts each one out as its scene, and adds voice, music and captions. Pick one of 9 looks (paper collage, news, chalkboard and more), let the app add maps, timelines and labels, and watch the whole video before you export. You can also turn it into an editable script video in any of the 25 looks.</p>
-    <p><strong>Data videos.</strong> Type a table, open a CSV or JSON file, or ask ChatGPT for one, and pick one of 37 animated styles: bar races, leaderboards, head-to-head battles, knockout brackets, a time machine, world connections, podiums and more.</p>
-    <p><strong>Animated maps.</strong> Describe the map in words: journeys and routes, borders and regions, provinces, a 3D globe, terrain, day and night.</p>
-    <p>Choose from 26 layouts, 152 ready-made cut-outs and about 250 matching icons, with rivers and lakes on maps, turn your own reference images into cut-outs, make YouTube and Shorts thumbnails, and write the script with ChatGPT for free: type a topic, tap Open ChatGPT, and bring the answer back in one tap. Export MP4 or WebM in 720p or 1080p, in 16:9, vertical 9:16 or square 1:1, for YouTube, Shorts, Reels and TikTok.</p>
-    <p>The app works fully without AI. If you want, add your own key from Google Gemini, an OpenAI-compatible service or ElevenLabs to write scripts, plan scenes, narrate or create pictures.</p>
   </section>
-  <section>
-    <h2>Get the app</h2>
-    <p>Free on Google Play for Android phones.</p>
-    <p><a class="play" href="https://play.google.com/store/apps/details?id=com.script2motion.app">Get it on Google Play</a></p>
+
+  <!-- ============ STATS ============ -->
+  <div class="stats wrap" aria-label="Script2Motion in numbers">
+    <ul>
+      <li><b>40</b><span>video looks</span></li>
+      <li><b>37</b><span>data video styles</span></li>
+      <li><b>5</b><span>ways to start</span></li>
+      <li><b>1080p</b><span>HD export</span></li>
+      <li><b>8</b><span>languages</span></li>
+    </ul>
+  </div>
+
+  <!-- ============ FOUR WAYS ============ -->
+  <section class="section" id="create" aria-labelledby="create-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">One app, four kinds of video</span>
+        <h2 id="create-title">Start from whatever you have</h2>
+        <p>A script, one picture with all your scenes, a table of numbers or a few words about a map. The app does the rest on your phone.</p>
+      </div>
+      <div class="ways">
+        <a class="way" href="#documentaries">
+          <div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/vox-photo-still.jpg"><img src="assets/clips/vox-photo.webp" alt="" loading="lazy" width="640" height="360"></picture></div>
+          <div class="body"><span class="from">From a script</span><h3>Documentaries</h3><p>An “explained” documentary with bold titles, cut-outs, real archive photos, maps and timelines.</p></div>
+        </a>
+        <a class="way" href="#storyboard">
+          <div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/1-documentary-crew-still.jpg"><img src="assets/clips/1-documentary-crew.webp" alt="" loading="lazy" width="640" height="360"></picture></div>
+          <div class="body"><span class="from">From one picture</span><h3>Storyboard videos</h3><p>Import one storyboard sheet and every panel becomes a narrated scene.</p></div>
+        </a>
+        <a class="way" href="#data">
+          <div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/data-time-still.jpg"><img src="assets/clips/data-time.webp" alt="" loading="lazy" width="640" height="360"></picture></div>
+          <div class="body"><span class="from">From your numbers</span><h3>Data videos</h3><p>Bar races, leaderboards, battles, knockouts and more: 37 animated styles.</p></div>
+        </a>
+        <a class="way" href="#maps">
+          <div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/map-globe-still.jpg"><img src="assets/clips/map-globe.webp" alt="" loading="lazy" width="640" height="360"></picture></div>
+          <div class="body"><span class="from">From a few words</span><h3>Animated maps</h3><p>Journeys, routes, borders, provinces, a 3D globe, terrain, day and night.</p></div>
+        </a>
+      </div>
+    </div>
   </section>
-  <footer>
-    <a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · Contact: <a href="mailto:script2motionsupport@gmail.com">script2motionsupport@gmail.com</a>
-  </footer>
+
+  <!-- ============ FEATURE ROWS ============ -->
+  <section class="section alt" aria-label="Features">
+    <div class="wrap">
+
+      <article class="feature" id="documentaries">
+        <div class="feature-media">
+          <div class="frame"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/vox-photo-still.jpg"><img src="assets/clips/vox-photo.webp" alt="A documentary scene with a labelled archive photo" loading="lazy" width="640" height="360"></picture></div>
+          <div class="mini"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/map-history-still.jpg"><img src="assets/clips/map-history.webp" alt="A historical map scene" loading="lazy" width="560" height="315"></picture></div>
+        </div>
+        <div>
+          <span class="kicker">Script to documentary</span>
+          <h2>Paste a script. Get a documentary.</h2>
+          <p class="lead">Big bold titles, paper cut-outs, real archive photos, animated maps, timelines, big numbers and quote cards, with music, a natural voice and captions.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Real archive photos</strong> of the people, places and years in your script, from free public collections such as Wikimedia Commons, NASA and museums, with the author and licence credited.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Motion design for every scene:</strong> 3D globe, map zoom, timeline, newspaper reveal, spotlight, film strip, data charts and more. Change it, randomize it or lock it.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Write it with ChatGPT for free:</strong> type a topic, tap Open ChatGPT, and bring the answer back in one tap. No API key needed.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature flip" id="storyboard">
+        <div class="feature-media">
+          <div class="frame"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/sheet-video-still.jpg"><img src="assets/clips/sheet-video.webp" alt="A storyboard panel turned into a narrated scene" loading="lazy" width="560" height="315"></picture></div>
+          <div class="mini"><img src="assets/shots/04-storyboard-sheet.webp" alt="" loading="lazy" width="540" height="960" class="top"></div>
+        </div>
+        <div>
+          <span class="kicker">Storyboard to documentary</span>
+          <h2>One picture sheet. A whole video.</h2>
+          <p class="lead">Make one storyboard sheet with all your scenes, your own drawing or one made with ChatGPT or any image AI, and import it. The app finds the panels and cuts each one out as its own scene.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Voice, music and captions are added for you, laid out in 31 documentary layouts.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>ChatGPT draws the empty places and every person and thing apart: the app <strong>finds each one by its name</strong>, puts it in its scene and moves it.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Every scene lasts as long as its words take to read.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Let the app add maps, timelines and labels, and <strong>watch the whole video</strong> before you export.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Or turn it into an editable script video in any of the 40 looks.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature" id="data">
+        <div class="feature-media">
+          <div class="frame"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/data-video-still.jpg"><img src="assets/clips/data-video.webp" alt="An animated bar race" loading="lazy" width="640" height="360"></picture></div>
+          <div class="mini"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/data-globe-still.jpg"><img src="assets/clips/data-globe.webp" alt="Connections drawn around a globe" loading="lazy" width="640" height="360"></picture></div>
+        </div>
+        <div>
+          <span class="kicker">Data videos</span>
+          <h2>Your numbers, as a story people watch to the end.</h2>
+          <p class="lead">Type a table, open a CSV or JSON file, or ask ChatGPT for one. Then pick one of 37 animated styles.</p>
+          <div class="chips">
+            <span class="chip">Bar races</span><span class="chip">Leaderboards</span><span class="chip">Line charts</span><span class="chip">Head-to-head battles</span><span class="chip">Knockout brackets</span><span class="chip">Time machine</span><span class="chip">World connections</span><span class="chip">Podiums</span><span class="chip">Towers</span><span class="chip">and more</span>
+          </div>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Add a picture for each entry, and pick your colours, theme and fonts.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Choose the length, and start from ready sample tables.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature flip" id="maps">
+        <div class="feature-media">
+          <div class="frame"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/map-journey-still.jpg"><img src="assets/clips/map-journey.webp" alt="A journey animated on a map" loading="lazy" width="640" height="360"></picture></div>
+          <div class="mini"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/clips/map-oldmap-still.jpg"><img src="assets/clips/map-oldmap.webp" alt="An old-map style route" loading="lazy" width="640" height="360"></picture></div>
+        </div>
+        <div>
+          <span class="kicker">Animated maps</span>
+          <h2>Describe the map. Watch it move.</h2>
+          <p class="lead">Type “the Silk Road from Xi’an to Istanbul” and the map is made for you. Map data is built into the app.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Journeys:</strong> a plane, car, train, ship or camel travels between cities, with photos at each stop and a distance counter.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Import routes</strong> from GPX, KML or GeoJSON files.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Provinces and states</strong> of every country, and maps coloured by your numbers.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check-circle"/></svg><span>Globe or flat map, smooth camera moves, shaded terrain, day and night, callouts and an old-map style.</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ LOOKS ============ -->
+  <section class="section" id="looks" aria-labelledby="looks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">40 video looks</span>
+        <h2 id="looks-title">A look for every story</h2>
+        <p>Each style has its own fonts, colours, text animations, motion and transitions. Switch a finished video to another style in one tap.</p>
+      </div>
+      <div class="looks-tabs" role="tablist" aria-label="Filter styles">
+        <button type="button" role="tab" aria-selected="true" data-filter="all">All 40</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="cine">Cinematic looks (15)</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="doc">Documentary looks (15)</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="motion">Motion looks (10)</button>
+      </div>
+      <ul class="looks">
+        <li data-kind="cine"><img src="assets/looks/doc-cinematic-documentary.jpg" alt="" loading="lazy" width="360" height="203"><b>Cinematic Documentary</b><small>Slow pictures, light and quiet titles</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-editorial-explainer.jpg" alt="" loading="lazy" width="360" height="203"><b>Editorial Explainer</b><small>Cut-outs on bold yellow, highlighter titles</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-map-storytelling.jpg" alt="" loading="lazy" width="360" height="203"><b>Map Storytelling</b><small>The whole film travels over the map</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-historical-archive.jpg" alt="" loading="lazy" width="360" height="203"><b>Historical Archive</b><small>Old prints, typed labels, scratched film</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-investigative-report.jpg" alt="" loading="lazy" width="360" height="203"><b>Investigative Report</b><small>A case file: decoded words, red marker</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-newspaper-collage.jpg" alt="" loading="lazy" width="360" height="203"><b>Newspaper Collage</b><small>Headlines, columns and clippings</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-paper-cutout.jpg" alt="" loading="lazy" width="360" height="203"><b>Paper Cut-out</b><small>A little paper theatre on strings</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-modern-editorial.jpg" alt="" loading="lazy" width="360" height="203"><b>Modern Editorial</b><small>Magazine pages: big type, one colour</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-scientific-visualization.jpg" alt="" loading="lazy" width="360" height="203"><b>Scientific Visualization</b><small>Glowing globes, rings and data at night</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-premium-infographic.jpg" alt="" loading="lazy" width="360" height="203"><b>Premium Infographic</b><small>Floating white cards, one clear figure</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-kinetic-typography.jpg" alt="" loading="lazy" width="360" height="203"><b>Kinetic Typography</b><small>The narration itself, word by word</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-photo-reveal.jpg" alt="" loading="lazy" width="360" height="203"><b>Dramatic Photo Reveal</b><small>One picture, revealed from the dark</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-minimalist-data.jpg" alt="" loading="lazy" width="360" height="203"><b>Minimalist Data</b><small>One sentence, one figure, one colour</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-technical-blueprint.jpg" alt="" loading="lazy" width="360" height="203"><b>Technical Blueprint</b><small>White line drawings on blue</small></li>
+        <li data-kind="cine"><img src="assets/looks/doc-evidence-board.jpg" alt="" loading="lazy" width="360" height="203"><b>Evidence Board</b><small>Prints and red string on a cork board</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-documentary.jpg" alt="" loading="lazy" width="360" height="203"><b>Paper Collage</b><small>Halftone cut-outs on warm paper</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-newsprint.jpg" alt="" loading="lazy" width="360" height="203"><b>Newsprint</b><small>Newspaper headlines, typewriter text</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-blueprint.jpg" alt="" loading="lazy" width="360" height="203"><b>Blueprint</b><small>Tech, science and how things work</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-scrapbook.jpg" alt="" loading="lazy" width="360" height="203"><b>Scrapbook</b><small>Handmade stories with photos</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-neon.jpg" alt="" loading="lazy" width="360" height="203"><b>Neon Night</b><small>Glowing night-city stories, tech</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-pastel.jpg" alt="" loading="lazy" width="360" height="203"><b>Pastel Pop</b><small>Bright, friendly Shorts and kids</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-retro.jpg" alt="" loading="lazy" width="360" height="203"><b>Retro Poster</b><small>Vintage history and travel</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-chalk.jpg" alt="" loading="lazy" width="360" height="203"><b>Chalkboard</b><small>Lessons, science and explainers</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-whiteboard.jpg" alt="" loading="lazy" width="360" height="203"><b>Whiteboard</b><small>Lessons and how things work</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-cinema.jpg" alt="" loading="lazy" width="360" height="203"><b>Cinematic</b><small>Serious history and true stories</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-photo.jpg" alt="" loading="lazy" width="360" height="203"><b>Photo Collage</b><small>Real photos of places and things</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-editorial.jpg" alt="" loading="lazy" width="360" height="203"><b>Yellow Editorial</b><small>Bold explainers and history</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-noir.jpg" alt="" loading="lazy" width="360" height="203"><b>Noir Documentary</b><small>Dramatic true stories and politics</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-midnight.jpg" alt="" loading="lazy" width="360" height="203"><b>Midnight Gold</b><small>Cities, money and business stories</small></li>
+        <li data-kind="doc"><img src="assets/looks/vox-news.jpg" alt="" loading="lazy" width="360" height="203"><b>News Report</b><small>News, politics and current affairs</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-01-vox-editorial.jpg" alt="" loading="lazy" width="360" height="203"><b>Editorial Motion</b><small>Fast explainers with numbers, maps and charts</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-02-newspaper-editorial.jpg" alt="" loading="lazy" width="360" height="203"><b>Newspaper Motion</b><small>History, politics and big news stories</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-03-swiss-minimalist.jpg" alt="" loading="lazy" width="360" height="203"><b>Swiss Minimal Motion</b><small>Clean explainers on business, design and data</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-04-kinetic-typography.jpg" alt="" loading="lazy" width="360" height="203"><b>Kinetic Type Motion</b><small>Big ideas, Shorts-style stories and motivation</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-05-paper-collage.jpg" alt="" loading="lazy" width="360" height="203"><b>Paper Collage Motion</b><small>Mysteries, culture and true stories</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-06-doodle-motion.jpg" alt="" loading="lazy" width="360" height="203"><b>Doodle Motion</b><small>Lessons, science and explainers for everyone</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-07-retro-documentary.jpg" alt="" loading="lazy" width="360" height="203"><b>Retro Film Motion</b><small>History, nostalgia and how things used to be</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-08-comic-book.jpg" alt="" loading="lazy" width="360" height="203"><b>Comic Book Motion</b><small>Kids, fun facts and action stories</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-09-data-visualization.jpg" alt="" loading="lazy" width="360" height="203"><b>Data Viz Motion</b><small>Statistics, economy and data stories</small></li>
+        <li data-kind="motion"><img src="assets/looks/motion-10-3d-isometric.jpg" alt="" loading="lazy" width="360" height="203"><b>Isometric 3D Motion</b><small>Cities, systems and how things work</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section alt" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">How it works</span>
+        <h2 id="how-title">From idea to upload in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li class="step"><h3>Bring your idea</h3><p>Paste a script, write one with ChatGPT for free, import a storyboard sheet, type a table or describe a map. Or start from a sample.</p></li>
+        <li class="step"><h3>Pick a style and edit</h3><p>Choose a look, then change any scene, its photo, layout and motion. Auto voice reads every scene aloud, or record your own.</p></li>
+        <li class="step"><h3>Check and export</h3><p>A quality check reviews the whole video, with a one-tap fix for each problem. Export in HD for YouTube, Shorts, Reels and TikTok.</p></li>
+      </ol>
+      <div class="video-wrap">
+        <video controls preload="none" playsinline poster="assets/how-it-works.jpg" width="960" height="540">
+          <source src="assets/how-it-works.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/how-it-works.mp4">Download it</a>.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT ============ -->
+  <section class="section" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">A full studio in your pocket</span>
+        <h2 id="toolkit-title">Everything you need to publish</h2>
+        <p>Easy enough for your first video, with the tools you need for your hundredth.</p>
+      </div>
+      <div class="grid">
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-check-circle"/></svg></div><h3>Quality check</h3><p>Before you export, the whole video is checked: words, timing, pictures, colour, pacing, music and map moves, with a fix or a link for each problem.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></div><h3>Timeline editor</h3><p>Edit every scene, or move, trim, split and layer on the timeline. Keyframes for precise motion.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-undo"/></svg></div><h3>Undo, redo and versions</h3><p>Try ideas freely. Undo and redo anything, and go back to a saved version.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-mic"/></svg></div><h3>Voice and music</h3><p>Auto voice reads every scene, or record your own. Narration and music are levelled for you.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-cc"/></svg></div><h3>Captions and subtitles</h3><p>Animated captions in the video, plus a subtitle file (.srt) for your upload.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-ratio"/></svg></div><h3>Every format</h3><p>16:9 for YouTube, 9:16 for Shorts, Reels and TikTok, and 1:1 for square posts.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-brand"/></svg></div><h3>Branding and thumbnails</h3><p>Channel branding, intro and outro cards, and a thumbnail maker for YouTube and Shorts.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-export"/></svg></div><h3>HD export</h3><p>MP4 or WebM in 720p or 1080p, with no watermark, ready to upload.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-spark"/></svg></div><h3>Optional AI, your choice</h3><p>Works fully without AI. If you want, add your own key from Google Gemini, an OpenAI-compatible service or ElevenLabs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREENSHOTS ============ -->
+  <section class="section alt" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Inside the app</span>
+        <h2 id="screens-title">See it on your phone</h2>
+      </div>
+    </div>
+    <div class="shots">
+      <ol id="shots-list" tabindex="0" aria-label="App screenshots, scroll sideways">
+        <li><img src="assets/shots/01-idea-to-video.webp" alt="Home and the ways to start: an idea, a script, photos, numbers or a storyboard sheet" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/02-37-data-styles.webp" alt="37 data video styles" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/03-animated-maps.webp" alt="Animated maps" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/04-storyboard-sheet.webp" alt="Storyboard sheet to documentary, objects found by name" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/05-40-looks.webp" alt="40 video looks" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/06-edit-every-scene.webp" alt="Edit every scene and pick a different view" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/07-shorts-reels-youtube.webp" alt="Formats for Shorts, Reels and YouTube" loading="lazy" width="540" height="960"></li>
+        <li><img src="assets/shots/08-hd-no-watermark.webp" alt="HD export with no watermark" loading="lazy" width="540" height="960"></li>
+      </ol>
+      <div class="shots-nav">
+        <button type="button" data-dir="-1" aria-label="Previous screenshots" aria-controls="shots-list"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Next screenshots" aria-controls="shots-list"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST ============ -->
+  <section class="section band" id="free" aria-labelledby="free-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Free, private, yours</span>
+        <h2 id="free-title">No catch</h2>
+        <p>Script2Motion is free and supported by ads. That is the whole deal.</p>
+      </div>
+      <div class="trust">
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></div><h3>100% free</h3><p>Make as many videos as you want. No credits to buy, no subscriptions, no paid exports and no watermark.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Your content stays yours</h3><p>Your scripts, recordings, pictures, tables and videos stay on your phone. No account. To find free pictures, only a few keywords go to photo collections.</p></div>
+        <div class="tile"><div class="ic"><svg aria-hidden="true"><use href="#i-copyright"/></svg></div><h3>Copyright-free</h3><p>Cut-outs and paper are drawn by the app, music is made on your phone, and fonts, maps and photos come from free-licensed sources. Write your own script and the video is yours to publish and monetise.</p></div>
+      </div>
+      <div class="langs" aria-label="Languages">
+        <span lang="en">English</span><span lang="ur">اردو</span><span lang="ar">العربية</span><span lang="hi">हिन्दी</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="pt">Português</span><span lang="id">Bahasa Indonesia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is Script2Motion really free?</summary><p>Yes. There are no credits, tokens, subscriptions or paid exports, and no watermark. The app is supported by ads.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. There is no sign-up and no login. Your projects are saved on your phone.</p></details>
+        <details><summary>Does it work offline?</summary><p>Yes. Projects, editing, building a video from your own script and exporting all run on your phone. Online extras, such as finding free photos, cloud voices and AI with your own key, use the internet when it is available and are skipped when it is not.</p></details>
+        <details><summary>Do I need AI or an API key?</summary><p>No. The app works fully without AI. You can write a script with ChatGPT for free in your browser and paste it back. If you want, you can add your own key from Google Gemini, an OpenAI-compatible service or ElevenLabs; those providers set their own prices.</p></details>
+        <details><summary>Can I monetise the videos on YouTube?</summary><p>Yes. Write your own script and the video is yours to publish and monetise. Keep the photo credits the app shows, and check facts and numbers before you publish. See the <a href="terms.html">terms of use</a>.</p></details>
+        <details><summary>Where do the photos come from?</summary><p>From free public collections, such as Wikimedia Commons, NASA, the Wellcome Collection, Openverse, the Cleveland Museum of Art and Pixabay, with the author and licence credited. You can also use your own pictures.</p></details>
+        <details><summary>Which formats and sizes can I export?</summary><p>MP4 or WebM in 720p or 1080p, in 16:9, vertical 9:16 or square 1:1, with captions and a subtitle file (.srt).</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>Not yet. Script2Motion is available for Android phones on Google Play.</p></details>
+        <details><summary>Which languages does the app support?</summary><p>English, Urdu, Arabic, Hindi, Spanish, French, Portuguese and Indonesian, with light and dark themes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="wrap" aria-labelledby="final-title">
+    <div class="final">
+      <img src="icon.png" alt="" width="84" height="84" loading="lazy">
+      <h2 id="final-title">Make your first video today</h2>
+      <p>Free on Google Play for Android phones.</p>
+      <a class="btn play-badge" href="https://play.google.com/store/apps/details?id=com.script2motion.app" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-play"/></svg>
+        <span><small>Get it on</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="assets/icon-128.webp" alt="" width="34" height="34">Script2Motion</a>
+      <p>Documentaries, data videos and animated maps, made on your phone. © <span data-year>2026</span> Ali Brothers.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://play.google.com/store/apps/details?id=com.script2motion.app" rel="noopener">Google Play</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="mailto:script2motionsupport@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
